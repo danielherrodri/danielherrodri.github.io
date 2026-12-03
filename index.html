@@ -250,6 +250,19 @@ h1{font:800 clamp(46px,7vw,88px)/.95 var(--f-display);letter-spacing:-.045em;mar
 .stack ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .stack li{font:600 17px var(--f-body)}
 
+
+/* Publicaciones */
+.posts{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.post{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;padding:32px 0;border-bottom:1px solid var(--line)}
+.post-when{font:500 14px var(--f-mono);color:var(--muted);padding-top:8px;font-variant-numeric:tabular-nums}
+.post h3{font:800 clamp(24px,2.6vw,30px)/1.15 var(--f-display);letter-spacing:-.025em;margin:0}
+.post-topic{font:500 13px var(--f-mono);color:var(--muted);margin:8px 0 0}
+.post-body{display:flex;flex-direction:column;gap:14px;margin:14px 0 0}
+.post-body p{margin:0;color:var(--muted);max-width:68ch}
+.post-body .post-close{color:var(--fg)}
+.post-tags{font:500 14px var(--f-mono);color:var(--muted)}
+.post-foot{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:16px}
+
 /* Contacto (sin cambios de contenido) */
 .final{position:relative;text-align:center;background:var(--fg);color:var(--bg);border-radius:28px;padding:64px 24px;overflow:hidden}
 .final h2{color:var(--bg);margin:10px auto 14px;max-width:22ch}
@@ -292,8 +305,8 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:4
   main.wrap{gap:88px;padding-top:24px}
   .cases{grid-template-columns:1fr}
   .projects{grid-template-columns:1fr}
-  .xp-item{grid-template-columns:1fr;gap:6px;padding:26px 0}
-  .xp-when{padding-top:0}
+  .xp-item,.post{grid-template-columns:1fr;gap:6px;padding:26px 0}
+  .xp-when,.post-when{padding-top:0}
 }
 @media (max-width:560px){
   body{font-size:16px}
@@ -320,7 +333,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:4
   <div class="wrap">
     <a class="logo" translate="no" href="#contenido" aria-label="Daniel Rodriguez Herrera, inicio">daniel<span>.dev</span></a>
     <nav class="nav" aria-label="Principal">
-      <a href="#casos">Casos</a><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a>
+      <a href="#casos">Casos</a><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#publicaciones">Publicaciones</a><a href="#contacto">Contacto</a>
       <button type="button" id="theme" class="icon-btn theme" aria-label="Cambiar a tema oscuro" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><mask id="moon"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="24" cy="6" r="7" fill="#000"/></mask><circle class="core" cx="12" cy="12" r="5" mask="url(#moon)"/><g class="rays"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>
       </button>
@@ -339,7 +352,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:4
     </button>
   </div>
   <nav aria-label="Menú móvil">
-    <a href="#casos">Casos</a><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a>
+    <a href="#casos">Casos</a><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#publicaciones">Publicaciones</a><a href="#contacto">Contacto</a>
   </nav>
   <p class="sheet-foot">Cuernavaca · CDMX · México</p>
 </div>
@@ -688,6 +701,39 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:4
       <div><dt>Datos</dt><dd><ul><li>SQL Server</li><li>PostgreSQL</li><li>MySQL</li><li>NoSQL</li></ul></dd></div>
       <div><dt>Nube y CI</dt><dd><ul><li>Docker</li><li>Cloud Run</li><li>GitHub Actions</li></ul></dd></div>
     </dl>
+  </section>
+
+
+  <section id="publicaciones" aria-labelledby="pub-t">
+    <div class="sec-head">
+      <div><p class="eyebrow">Publicaciones</p><h2 id="pub-t">Lo que escribo sobre el trabajo de ingeniería</h2></div>
+      <p class="intro">Textos publicados en LinkedIn, con el caso relacionado cuando aplica.</p>
+    </div>
+    <div class="posts">
+      <article class="post" id="pub-cobranza">
+        <p class="post-when"><time datetime="2026-12-03">3 de diciembre de 2026</time></p>
+        <div>
+          <h3>Cuello de botella en un call center de cobranza</h3>
+          <p class="post-topic">Backend / arquitectura</p>
+          <div class="post-body">
+            <p>El sistema de cobranza que armé para un call center se ponía lento justo en las horas pico. La infraestructura ya estaba al límite y no había hardware nuevo.</p>
+            <p>Tuve que mirar dos procesos que los equipos usaban todos los días: los reportes y la asignación de llamadas.</p>
+            <p>Una llamada no era solo marcar y ya. El sistema veía la zona horaria del cliente y el área que le tocaba, y con eso decidía si cancelaba, reprogramaba o la mandaba al IVR para transferirla a Atención a Clientes.</p>
+            <p>Si el cliente se comprometía a pagar, el trabajo seguía después de colgar: se registraba la promesa, se verificaba si se cumplía y eso entraba en el bono del agente. Eran dos resultados distintos, y medirlo por separado ayudaba a ver dónde se atascaba una gestión.</p>
+            <p>Los reportes juntaban contacto, transferencias, promesas y cumplimientos. Cada perfil tenía sus vistas y permisos, y de noche un proceso respaldaba la operación.</p>
+            <p>Para aguantar los picos, bajé el peso y la frecuencia de las consultas más pesadas. También ajusté cómo se repartían los registros, porque varias asignaciones al mismo tiempo se trababan y disparaban reintentos de más.</p>
+            <p>Con eso el sistema respondió más rápido y el equipo sostuvo la operación sin ampliar el hardware.</p>
+            <p class="post-close">Desde entonces, cuando una app se satura, pienso primero en lo que necesita en ese instante la persona que está con el cliente.</p>
+            <p>¿Te ha tocado rescatar un sistema en hora pico sin poder subir de servidor?</p>
+            <p class="post-tags">#IngenieríaDeSoftware #Backend #Automatización</p>
+          </div>
+          <div class="post-foot">
+            <a class="more" href="https://www.linkedin.com/feed/update/urn:li:activity:7534297090135404545/" target="_blank" rel="noopener noreferrer">Ver en LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="more" href="#caso-cobranza">Caso de cobranza <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
   </section>
 
   <section class="final" id="contacto" aria-labelledby="contacto-t">
